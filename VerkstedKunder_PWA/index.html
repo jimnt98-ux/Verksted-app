@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VerkstedKunder</title>
+  <meta name="theme-color" content="#0A84FF">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>VerkstedKunder</h1>
+  <input id="search" type="search" placeholder="Søk på navn eller skiltnummer…">
+</header>
+
+<main id="app">
+  <section id="list-view" class="screen active">
+    <div id="empty-hint" class="hint">Ingen kunder ennå. Trykk + for å legge til.</div>
+    <ul id="customer-list"></ul>
+    <button id="add-btn" class="fab" aria-label="Ny kunde">+</button>
+  </section>
+
+  <section id="customer-view" class="screen">
+    <button class="back">&larr; Tilbake</button>
+    <h2 id="cv-title">Ny kunde</h2>
+    <form id="customer-form">
+      <label>Navn<input name="name" required></label>
+      <label>Telefon<input name="phone" inputmode="tel"></label>
+      <label>E-post<input name="email" inputmode="email"></label>
+      <label>Notater<textarea name="notes" rows="2"></textarea></label>
+      <details>
+        <summary>Bil</summary>
+        <div id="cars-container"></div>
+        <button type="button" id="add-car">+ Legg til bil</button>
+      </details>
+      <div class="actions">
+        <button type="submit" class="primary">Lagre</button>
+        <button type="button" id="delete-customer" class="danger">Slett</button>
+      </div>
+    </form>
+
+    <h3>Jobblogg</h3>
+    <ul id="jobs-list"></ul>
+    <button id="add-job" class="secondary">+ Ny jobb</button>
+  </section>
+
+  <dialog id="job-dialog">
+    <form method="dialog" id="job-form">
+      <h3>Ny jobb</h3>
+      <label>Dato og tid<input name="date" type="datetime-local" required></label>
+      <label>Beskrivelse<textarea name="description" rows="4" required></textarea></label>
+      <label>Neste avtale (valgfritt)<input name="next" type="datetime-local"></label>
+      <div class="actions">
+        <button value="cancel">Avbryt</button>
+        <button id="save-job" value="default" class="primary">Lagre</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+
+<footer>
+  <button id="tab-customers" class="tab active" data-tab="list">Kunder</button>
+  <button id="tab-calendar" class="tab" data-tab="calendar">Avtaler</button>
+</footer>
+
+<section id="calendar-view" class="screen">
+  <h2>Kommende avtaler</h2>
+  <ul id="calendar-list"></ul>
+</section>
+
+<noscript>Du må aktivere JavaScript.</noscript>
+</body>
+</html>

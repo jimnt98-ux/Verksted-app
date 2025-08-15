@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 16px -apple-system, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b0b0c;
+  color: #f2f2f2;
+}
+header {
+  position: sticky; top: 0;
+  background: #0b0b0c; padding: 12px 16px; border-bottom: 1px solid #222;
+}
+h1 { margin: 0 0 8px; font-size: 20px; }
+h2, h3 { margin: 12px 16px; }
+input, textarea, select, button {
+  width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333; background: #141416; color: #f2f2f2;
+}
+label { display: grid; gap: 6px; margin: 12px 16px; }
+details { margin: 12px 16px; }
+details > div { display: grid; gap: 8px; }
+.hint { text-align: center; opacity: .7; padding: 24px; }
+ul { list-style: none; padding: 0; margin: 0; }
+#customer-list li { padding: 12px 16px; border-bottom: 1px solid #1f1f22; }
+#customer-list li button { all: unset; display: block; width: 100%; cursor: pointer; }
+.badge { font-size: 12px; opacity: .8; }
+.fab {
+  position: fixed; right: 16px; bottom: 80px; width: 56px; height: 56px; border-radius: 50%;
+  background: #0A84FF; border: none; font-size: 28px; color: white; box-shadow: 0 6px 20px rgba(10,132,255,.4);
+}
+.primary { background: #0A84FF; border: none; }
+.secondary { background: #1e1e22; border: 1px solid #303036; }
+.danger { background: #a9152b; border: none; }
+.actions { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; margin: 16px; }
+.back { margin: 12px 16px; width: auto; background: #1e1e22; border: 1px solid #303036; }
+.screen { display: none; }
+.screen.active { display: block; }
+footer {
+  position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6px; padding: 8px; background: rgba(10,10,12,.9); backdrop-filter: blur(8px); border-top: 1px solid #222;
+}
+.tab { background: #1e1e22; border: 1px solid #303036; border-radius: 12px; padding: 12px; }
+.tab.active { background: #0A84FF; color: white; border: none; }
+#calendar-view { padding-bottom: 72px; }
+#calendar-list li { padding: 12px 16px; border-bottom: 1px solid #1f1f22; }
+summary { cursor: pointer; padding: 8px 0; }
